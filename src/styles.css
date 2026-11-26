@@ -1,0 +1,5 @@
+body { font-family: system-ui, sans-serif; margin: 16px; max-width: 720px; }
+nav { margin-bottom: 12px; }
+.status { border-collapse: collapse; margin-bottom: 16px; font-size: 14px; }
+.status th, .status td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; }
+.policy-banner { background: #eef3fb; border: 1px solid #9db4dc; padding: 12px; margin: 12px 0; }

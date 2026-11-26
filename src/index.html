@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Angular VWO test site</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script>
+    /*
+     * VWO SmartCode 3.0, account from ?id=<accountId>.
+     * ?vwo=late (default): loaded from main.ts, after Angular's polyfills (Zone.js) patched MutationObserver,
+     *                      the order many Angular sites end up with.
+     * ?vwo=early:          the library is written in synchronously here, before Zone.js loads (control case).
+     */
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var accountId = parseInt(params.get('id'), 10);
+      var early = params.get('vwo') === 'early';
+      window.__vwoTest = { accountId: accountId || null, mode: early ? 'early' : 'late', errors: [] };
+      window.addEventListener('error', function (event) {
+        window.__vwoTest.errors.push(String(event.message));
+      });
+      window.__loadVwo = function (writeSync) {
+        if (!accountId || window._vwo_code) return;
+        var account_id = accountId,
+          version = 3.0,
+          settings_tolerance = 2000,
+          hide_element = 'body',
+          hide_element_style = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important;transition:none !important';
+        /* DO NOT EDIT BELOW THIS LINE (except addScript's sync branch) */
+        var t=window,n=document;if(-1<n.URL.indexOf('__vwo_disable__')||t._vwo_code)return;var i=!1,o=n.currentScript,e={sT:settings_tolerance,hES:hide_element_style,hE:hide_element};try{e=Object.assign(JSON.parse(localStorage.getItem('_vwo_'+account_id+'_config')),e)}catch(e){}var code={nonce:o&&o.nonce,settings_tolerance:function(){return e.sT},hide_element:function(){return performance.getEntriesByName('first-contentful-paint')[0]?'':e.hE},hide_element_style:function(){return'{'+e.hES+'}'},getVersion:function(){return version},finish:function(){var e;i||(i=!0,(e=n.getElementById('_vis_opt_path_hides'))&&e.parentNode&&e.parentNode.removeChild(e))},finished:function(){return i},addScript:function(e){if(writeSync){n.write('<script src="'+e+'"><\/script>');return}var t=n.createElement('script');t.type='text/javascript',t.src=e,o&&o.nonce&&t.setAttribute('nonce',o.nonce),n.getElementsByTagName('head')[0].appendChild(t)},init:function(){t._vwo_settings_timer=setTimeout(function(){code.finish()},this.settings_tolerance());var e=n.createElement('style');e.setAttribute('id','_vis_opt_path_hides'),e.type='text/css',code&&code.nonce&&e.setAttribute('nonce',code.nonce),e.appendChild(n.createTextNode(this.hide_element()+this.hide_element_style())),n.head.appendChild(e),this.addScript('https://dev.visualwebsiteoptimizer.com/tag/'+account_id+'.js')}};t._vwo_code=code;code.init();
+      };
+      if (early) window.__loadVwo(true);
+    })();
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>
